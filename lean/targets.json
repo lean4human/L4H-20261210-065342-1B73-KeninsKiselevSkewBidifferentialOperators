@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-065342-1B73-KeninsKiselevSkewBidifferentialOperators",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In each of the following cases, does there exist a skew-symmetric bidifferential operator $B$ with polynomial coefficients such that\n\n$$\nx_1^r B(x^n,x^m)=C_r(n,m)x^{n+m}\n$$\n\nfor every indicated pair of monomials?\n\n- For Eq. (56), take $r=1$. In each dimension $d\\ge 1$, take all pairs of monomials.\n- For Eq. (57), take $d=2$ and $r=2$, with all pairs of bivariate monomials.\n- For the displayed expression in Eq. (59), take $d=2$ and each $r\\ge 3$, with all pairs of bivariate monomials. Here $r$ is the degree of the replaced pure power and can occur in the example's setup for any Wronskian order $k\\ge r$.\n\nThe operator is a finite sum of terms $a_{\\alpha,\\beta}(x)(\\partial^\\alpha p)(\\partial^\\beta q)$ with $a_{\\alpha,\\beta}(x)\\in K[x_1,\\ldots,x_d]$. Skew-symmetry means $B(p,q)=-B(q,p)$ for all polynomial inputs $p,q$. Multiplication by $x_1^r$ in the identity expresses the paper's monomial factor $pq/x_1^r$ within the polynomial ring, including pairs with $x_1^r\\nmid pq$.",
+          "title": "Ķēniņš–Kiselev Open Problem 3 on skew-symmetric bidifferential operators",
+          "value": "A bidifferential description specifies how the monomial formulas act on polynomial pairs using ordinary partial derivatives."
+        },
+        "zh": {
+          "statement": "在以下每种情形中，是否存在一个具有多项式系数的反对称双微分算子 $B$，使得对指定的每一对单项式都有\n\n$$\nx_1^r B(x^n,x^m)=C_r(n,m)x^{n+m}\\,?\n$$\n\n- 对式（56），取 $r=1$，在每个维数 $d\\ge 1$ 中考虑所有单项式对。\n- 对式（57），取 $d=2$、$r=2$，考虑所有二元单项式对。\n- 对式（59）所列的表达式，取 $d=2$ 及每个 $r\\ge 3$，考虑所有二元单项式对。这里 $r$ 是被替换纯幂的次数，可用于例中任意阶数 $k\\ge r$ 的 Wronskian。\n\n算子是有限项 $a_{\\alpha,\\beta}(x)(\\partial^\\alpha p)(\\partial^\\beta q)$ 之和，其中 $a_{\\alpha,\\beta}(x)\\in K[x_1,\\ldots,x_d]$。反对称性指对任意多项式输入 $p,q$ 均有 $B(p,q)=-B(q,p)$。等式乘上 $x_1^r$ 后在多项式环内表达原文的单项式因子 $pq/x_1^r$，也涵盖 $x_1^r\\nmid pq$ 的情形。",
+          "title": "Ķēniņš–Kiselev 开放问题 3：反对称双微分算子",
+          "value": "双微分算子表示用普通偏导数给出这些单项式公式在多项式对上的作用。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Markuss G. Ķēniņš",
+          "Arthemy V. Kiselev"
+        ],
+        "locator": "arXiv:2605.27305v2. Open Problem 3, p. 31 (printed and PDF). The referenced formulas are Eq. (56) in footnote 20, Eq. (57) in Example 16, and Eq. (59), all on p. 30.",
+        "path": "README.md",
+        "prior_credit": "Ķēniņš and Kiselev give a differential expression for a single replacement in Remark 9, Eq. (38). Theorem 16, Eq. (52), gives the factorization underlying Eq. (56) and its Wronskian realization at $k=1$ in the theorem’s degree range. Example 16, Eq. (58a), gives a bivariate Wronskian realization of Eq. (57) with a minus sign. Eq. (59) proposes a higher-pure-power factor. The authors ask for the differential-operator representation covering the three expressions in Open Problem 3.",
+        "revision": "9ad06f3025e6a5866aacdda4ec07f8fd650cab31",
+        "sha256": "3b44695f9f07646e4e8bafd5eb065bb620d272abc9e39613bf72643ea16ca890"
+      },
+      "state": "preparing",
+      "target_digest": "7ce796701099dbb53a455d1375b6efbf5a95c7365434568b380757d13ff1769f"
+    }
+  }
 }
