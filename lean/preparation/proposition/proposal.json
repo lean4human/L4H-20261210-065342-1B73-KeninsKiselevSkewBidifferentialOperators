@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Work over each of the fields $K=\\mathbb R$ and $K=\\mathbb C$. Write $p=x^n$ and $q=x^m$ for monomials in $K[x_1,\\ldots,x_d]$, where $n,m\\in\\mathbb N^d$, and put $|n|=\\sum_{j=1}^d n_j$ and $|m|=\\sum_{j=1}^d m_j$. For a positive integer $r$, define the coefficient in braces by",
+      "id": "fields-and-inputs",
+      "lean_fragment": "def keninsKiselevOperatorQuestion (K : Type) [Field K] : Prop :=\n  (∀ d : ℕ, keninsKiselevHasOperator K (0 : Fin (d + 1)) 1) ∧\n  keninsKiselevHasOperator K (0 : Fin 2) 2 ∧\n  (∀ r : ℕ, 3 ≤ r → keninsKiselevHasOperator K (0 : Fin 2) r)\n\ndef wishpool_target_prop : Prop :=\n  keninsKiselevOperatorQuestion ℝ ∧ keninsKiselevOperatorQuestion ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The operator is a finite sum of terms $a_{\\alpha,\\beta}(x)(\\partial^\\alpha p)(\\partial^\\beta q)$ with $a_{\\alpha,\\beta}(x)\\in K[x_1,\\ldots,x_d]$.",
+      "id": "finite-bidifferential-operator",
+      "lean_fragment": "/-- A term with polynomial coefficient and a partial derivative in each argument. -/\nstructure KeninsKiselevBidifferentialTerm (K : Type) [Field K] (d : ℕ) where\n  leftOrder : Fin d →₀ ℕ\n  rightOrder : Fin d →₀ ℕ\n  coefficient : MvPolynomial (Fin d) K\n\n/-- Ordinary partial derivatives with multiplicities specified by a multi-index. -/\nnoncomputable def keninsKiselevPartial {K : Type} [Field K] {d : ℕ}\n    (α : Fin d →₀ ℕ) : MvPolynomial (Fin d) K →ₗ[K] MvPolynomial (Fin d) K :=\n  ((List.finRange d).map fun j => (MvPolynomial.pderiv j).toLinearMap ^ α j).prod\n\nnoncomputable def keninsKiselevApply {K : Type} [Field K] {d : ℕ}\n    (terms : List (KeninsKiselevBidifferentialTerm K d))\n    (p q : MvPolynomial (Fin d) K) : MvPolynomial (Fin d) K :=\n  (terms.map fun term =>\n    term.coefficient * keninsKiselevPartial term.leftOrder p *\n      keninsKiselevPartial term.rightOrder q).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Skew-symmetry means $B(p,q)=-B(q,p)$ for all polynomial inputs $p,q$.",
+      "id": "skew-symmetry",
+      "lean_fragment": "def keninsKiselevHasOperator (K : Type) [Field K] {d : ℕ}\n    (i : Fin d) (r : ℕ) : Prop :=\n  ∃ terms : List (KeninsKiselevBidifferentialTerm K d),\n    (∀ p q, keninsKiselevApply terms p q = -(keninsKiselevApply terms q p)) ∧\n    ∀ n m,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Work over each of the fields $K=\\mathbb R$ and $K=\\mathbb C$. Write $p=x^n$ and $q=x^m$ for monomials in $K[x_1,\\ldots,x_d]$, where $n,m\\in\\mathbb N^d$, and put $|n|=\\sum_{j=1}^d n_j$ and $|m|=\\sum_{j=1}^d m_j$. For a positive integer $r$, define the coefficient in braces by\n\n$$\nC_r(n,m)=\n\\left(\\prod_{\\ell=1}^{r} (|n|-\\ell)\\right)\\left(\\prod_{\\ell=0}^{r-1}(m_1-\\ell)\\right)\n-\n\\left(\\prod_{\\ell=1}^{r} (|m|-\\ell)\\right)\\left(\\prod_{\\ell=0}^{r-1}(n_1-\\ell)\\right).\n$$",
+      "id": "coefficient-and-sign",
+      "lean_fragment": "/-- The coefficient in braces in equations (56), (57), and (59). -/\ndef keninsKiselevCoefficient {K : Type} [Field K] {d : ℕ}\n    (i : Fin d) (r : ℕ) (n m : Fin d →₀ ℕ) : K :=\n  (∏ j ∈ Finset.range r, ((n.degree : K) - ((j + 1 : ℕ) : K))) *\n      (∏ j ∈ Finset.range r, ((m i : K) - (j : K))) -\n    (∏ j ∈ Finset.range r, ((m.degree : K) - ((j + 1 : ℕ) : K))) *\n      (∏ j ∈ Finset.range r, ((n i : K) - (j : K)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In each of the following cases, does there exist a skew-symmetric bidifferential operator $B$ with polynomial coefficients such that\n\n$$\nx_1^r B(x^n,x^m)=C_r(n,m)x^{n+m}\n$$\n\nfor every indicated pair of monomials?\n\n- For Eq. (56), take $r=1$. In each dimension $d\\ge 1$, take all pairs of monomials.\n- For Eq. (57), take $d=2$ and $r=2$, with all pairs of bivariate monomials.\n- For the displayed expression in Eq. (59), take $d=2$ and each $r\\ge 3$, with all pairs of bivariate monomials. Here $r$ is the degree of the replaced pure power and can occur in the example's setup for any Wronskian order $k\\ge r$.\n\nThe operator is a finite sum of terms $a_{\\alpha,\\beta}(x)(\\partial^\\alpha p)(\\partial^\\beta q)$ with $a_{\\alpha,\\beta}(x)\\in K[x_1,\\ldots,x_d]$. Skew-symmetry means $B(p,q)=-B(q,p)$ for all polynomial inputs $p,q$. Multiplication by $x_1^r$ in the identity expresses the paper's monomial factor $pq/x_1^r$ within the polynomial ring, including pairs with $x_1^r\\nmid pq$.",
+      "id": "cleared-polynomial-identity",
+      "lean_fragment": "  ∃ terms : List (KeninsKiselevBidifferentialTerm K d),\n    (∀ p q, keninsKiselevApply terms p q = -(keninsKiselevApply terms q p)) ∧\n    ∀ n m,\n      MvPolynomial.X i ^ r *\n        keninsKiselevApply terms (MvPolynomial.monomial n 1) (MvPolynomial.monomial m 1) =\n      MvPolynomial.C (keninsKiselevCoefficient (K := K) i r n m) *\n        MvPolynomial.monomial (n + m) 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For Eq. (56), take $r=1$. In each dimension $d\\ge 1$, take all pairs of monomials.",
+      "id": "equation-56",
+      "lean_fragment": "def keninsKiselevOperatorQuestion (K : Type) [Field K] : Prop :=\n  (∀ d : ℕ, keninsKiselevHasOperator K (0 : Fin (d + 1)) 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For Eq. (57), take $d=2$ and $r=2$, with all pairs of bivariate monomials.",
+      "id": "equation-57",
+      "lean_fragment": "  keninsKiselevHasOperator K (0 : Fin 2) 2 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For the displayed expression in Eq. (59), take $d=2$ and each $r\\ge 3$, with all pairs of bivariate monomials. Here $r$ is the degree of the replaced pure power and can occur in the example's setup for any Wronskian order $k\\ge r$.",
+      "id": "equation-59",
+      "lean_fragment": "  (∀ r : ℕ, 3 ≤ r → keninsKiselevHasOperator K (0 : Fin 2) r)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9ad06f3025e6a5866aacdda4ec07f8fd650cab31",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition asks for a finite polynomial-coefficient operator for each of the three displayed expressions over both ground fields. It puts the monomial tests in the polynomial ring and states the skew law on arbitrary polynomial pairs.",
+      "credit": "Markuss G. Ķēniņš and Arthemy V. Kiselev posed Open Problem 3 in arXiv:2605.27305v2. Theorem 16 and Example 16 give the earlier Wronskian formulas, and Eq. (59) proposes the higher pure-power factor.",
+      "motivation": "The paper isolates skew factors in Wronskians with two replaced monomials and asks how ordinary differential operators can represent them on the two selected inputs.",
+      "statement": "In each of the following cases, does there exist a skew-symmetric bidifferential operator $B$ with polynomial coefficients such that\n\n$$\nx_1^r B(x^n,x^m)=C_r(n,m)x^{n+m}\n$$\n\nfor every indicated pair of monomials?\n\n- For Eq. (56), take $r=1$. In each dimension $d\\ge 1$, take all pairs of monomials.\n- For Eq. (57), take $d=2$ and $r=2$, with all pairs of bivariate monomials.\n- For the displayed expression in Eq. (59), take $d=2$ and each $r\\ge 3$, with all pairs of bivariate monomials. Here $r$ is the degree of the replaced pure power and can occur in the example's setup for any Wronskian order $k\\ge r$.\n\nThe operator is a finite sum of terms $a_{\\alpha,\\beta}(x)(\\partial^\\alpha p)(\\partial^\\beta q)$ with $a_{\\alpha,\\beta}(x)\\in K[x_1,\\ldots,x_d]$. Skew-symmetry means $B(p,q)=-B(q,p)$ for all polynomial inputs $p,q$. Multiplication by $x_1^r$ in the identity expresses the paper's monomial factor $pq/x_1^r$ within the polynomial ring, including pairs with $x_1^r\\nmid pq$.",
+      "title": "Ķēniņš–Kiselev Open Problem 3 on skew-symmetric bidifferential operators"
+    },
+    "zh": {
+      "contribution": "冻结命题要求实数域和复数域上分别存在重现三个显示表达式的有限多项式系数双微分算子。它用多项式环等式记录单项式匹配，并将反对称性施加于所有多项式对。",
+      "credit": "Markuss G. Ķēniņš 与 Arthemy V. Kiselev 在 arXiv:2605.27305v2 提出开放问题 3。定理 16 和例 16 给出已有的 Wronskian 公式，式（59）提出更高次纯幂的候选因子。",
+      "motivation": "论文从替换两个单项式的 Wronskian 中分离出反对称因子，并询问怎样用作用于这两个输入的通常微分算子表示它们。",
+      "statement": "在以下每种情形中，是否存在一个具有多项式系数的反对称双微分算子 $B$，使得对指定的每一对单项式都有\n\n$$\nx_1^r B(x^n,x^m)=C_r(n,m)x^{n+m}\\,?\n$$\n\n- 对式（56），取 $r=1$，在每个维数 $d\\ge 1$ 中考虑所有单项式对。\n- 对式（57），取 $d=2$、$r=2$，考虑所有二元单项式对。\n- 对式（59）所列的表达式，取 $d=2$ 及每个 $r\\ge 3$，考虑所有二元单项式对。这里 $r$ 是被替换纯幂的次数，可用于例中任意阶数 $k\\ge r$ 的 Wronskian。\n\n算子是有限项 $a_{\\alpha,\\beta}(x)(\\partial^\\alpha p)(\\partial^\\beta q)$ 之和，其中 $a_{\\alpha,\\beta}(x)\\in K[x_1,\\ldots,x_d]$。反对称性指对任意多项式输入 $p,q$ 均有 $B(p,q)=-B(q,p)$。等式乘上 $x_1^r$ 后在多项式环内表达原文的单项式因子 $pq/x_1^r$，也涵盖 $x_1^r\\nmid pq$ 的情形。",
+      "title": "Ķēniņš–Kiselev 开放问题 3：反对称双微分算子"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-065342-1B73-KeninsKiselevSkewBidifferentialOperators",
+  "review_scope": {
+    "boundary_cases": "Both coordinate falling products are zero when the combined first-coordinate exponent is smaller than r. The matching law then forces zero by cancellation in the polynomial domain.",
+    "correspondence": {
+      "conclusion": "The target is the positive operator-existence proposition with universal skew-symmetry and the universal denominator-cleared monomial law in each case.",
+      "correspondence": "Lean lists the finite terms, uses ordinary partial derivatives, and realizes the first coordinate by Fin index zero. Field subtraction and both finite product ranges reproduce the coefficients and signs.",
+      "definitions": "Notation 1 supplies the ground fields, monomials and ordinary partials. The manuscript realizes the operator by a finite sum of products of iterated partials with polynomial coefficients.",
+      "hypotheses": "The three cases use respectively each positive dimension at r=1, dimension two at r=2, and dimension two at each r at least three. The operator is fixed within each field, dimension and exponent case.",
+      "reviewer": "site-review-z-4NLTXOyOK-jjpghwnrOD3c-cRWYzYz3cmWhN0Qx6k",
+      "scope": "The formula is interpreted uniformly on all monomial pairs. The degree restriction in Theorem 16 describes the contextual determinant theorem. The higher-pure-power determinant factorization is a separate question.",
+      "source_statement": "Open Problem 3 on printed and PDF page 31 asks whether the skew-symmetric operators in Eqs. (56), (57), and (59) can be written as differential operators acting on the two polynomial or monomial inputs p and q."
+    },
+    "dependencies": "The Lean text imports Mathlib complex scalars and multivariate polynomial Euler identity infrastructure. The expression uses ordinary derived polynomial operators, finite sums and products, with no TrureTuring solution dependency.",
+    "domains": "The frozen target is a conjunction over ℝ and ℂ. Monomial exponents are natural multi-indices and inputs to the skew law are all multivariate polynomials over the respective field.",
+    "nonvacuity": "The dimensions and degrees quantified by all three branches have admissible parameter choices. The monomial pair one and the replaced pure power has nonzero coefficient in both fields.",
+    "preparer": "site-publication-9ad06f3025e6a5866aacdda4ec07f8fd650cab31",
+    "reviewer": "site-review-z-4NLTXOyOK-jjpghwnrOD3c-cRWYzYz3cmWhN0Qx6k",
+    "source_sha256": "3b44695f9f07646e4e8bafd5eb065bb620d272abc9e39613bf72643ea16ca890",
+    "target_digest": "7ce796701099dbb53a455d1375b6efbf5a95c7365434568b380757d13ff1769f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Markuss G. Ķēniņš",
+      "Arthemy V. Kiselev"
+    ],
+    "locator": "arXiv:2605.27305v2. Open Problem 3, p. 31 (printed and PDF). The referenced formulas are Eq. (56) in footnote 20, Eq. (57) in Example 16, and Eq. (59), all on p. 30.",
+    "path": "README.md",
+    "prior_credit": "Ķēniņš and Kiselev give a differential expression for a single replacement in Remark 9, Eq. (38). Theorem 16, Eq. (52), gives the factorization underlying Eq. (56) and its Wronskian realization at $k=1$ in the theorem’s degree range. Example 16, Eq. (58a), gives a bivariate Wronskian realization of Eq. (57) with a minus sign. Eq. (59) proposes a higher-pure-power factor. The authors ask for the differential-operator representation covering the three expressions in Open Problem 3.",
+    "revision": "9ad06f3025e6a5866aacdda4ec07f8fd650cab31",
+    "sha256": "3b44695f9f07646e4e8bafd5eb065bb620d272abc9e39613bf72643ea16ca890"
+  },
+  "source_digest": "3b44695f9f07646e4e8bafd5eb065bb620d272abc9e39613bf72643ea16ca890",
+  "sources": {
+    "README.md": {
+      "sha256": "3b44695f9f07646e4e8bafd5eb065bb620d272abc9e39613bf72643ea16ca890"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Complex.Basic\nimport Mathlib.RingTheory.MvPolynomial.EulerIdentity\n\nopen scoped BigOperators\n\n/-- A term with polynomial coefficient and a partial derivative in each argument. -/\nstructure KeninsKiselevBidifferentialTerm (K : Type) [Field K] (d : ℕ) where\n  leftOrder : Fin d →₀ ℕ\n  rightOrder : Fin d →₀ ℕ\n  coefficient : MvPolynomial (Fin d) K\n\n/-- Ordinary partial derivatives with multiplicities specified by a multi-index. -/\nnoncomputable def keninsKiselevPartial {K : Type} [Field K] {d : ℕ}\n    (α : Fin d →₀ ℕ) : MvPolynomial (Fin d) K →ₗ[K] MvPolynomial (Fin d) K :=\n  ((List.finRange d).map fun j => (MvPolynomial.pderiv j).toLinearMap ^ α j).prod\n\nnoncomputable def keninsKiselevApply {K : Type} [Field K] {d : ℕ}\n    (terms : List (KeninsKiselevBidifferentialTerm K d))\n    (p q : MvPolynomial (Fin d) K) : MvPolynomial (Fin d) K :=\n  (terms.map fun term =>\n    term.coefficient * keninsKiselevPartial term.leftOrder p *\n      keninsKiselevPartial term.rightOrder q).sum\n\n/-- The coefficient in braces in equations (56), (57), and (59). -/\ndef keninsKiselevCoefficient {K : Type} [Field K] {d : ℕ}\n    (i : Fin d) (r : ℕ) (n m : Fin d →₀ ℕ) : K :=\n  (∏ j ∈ Finset.range r, ((n.degree : K) - ((j + 1 : ℕ) : K))) *\n      (∏ j ∈ Finset.range r, ((m i : K) - (j : K))) -\n    (∏ j ∈ Finset.range r, ((m.degree : K) - ((j + 1 : ℕ) : K))) *\n      (∏ j ∈ Finset.range r, ((n i : K) - (j : K)))\n\n/-- Match the monomial formula after multiplying by the cancelling monomial. -/\ndef keninsKiselevHasOperator (K : Type) [Field K] {d : ℕ}\n    (i : Fin d) (r : ℕ) : Prop :=\n  ∃ terms : List (KeninsKiselevBidifferentialTerm K d),\n    (∀ p q, keninsKiselevApply terms p q = -(keninsKiselevApply terms q p)) ∧\n    ∀ n m,\n      MvPolynomial.X i ^ r *\n        keninsKiselevApply terms (MvPolynomial.monomial n 1) (MvPolynomial.monomial m 1) =\n      MvPolynomial.C (keninsKiselevCoefficient (K := K) i r n m) *\n        MvPolynomial.monomial (n + m) 1\n\n/-- The three cases of Open Problem 3 with the first coordinate as in the displayed formulas. -/\ndef keninsKiselevOperatorQuestion (K : Type) [Field K] : Prop :=\n  (∀ d : ℕ, keninsKiselevHasOperator K (0 : Fin (d + 1)) 1) ∧\n  keninsKiselevHasOperator K (0 : Fin 2) 2 ∧\n  (∀ r : ℕ, 3 ≤ r → keninsKiselevHasOperator K (0 : Fin 2) r)\n\ndef wishpool_target_prop : Prop :=\n  keninsKiselevOperatorQuestion ℝ ∧ keninsKiselevOperatorQuestion ℂ\n",
+    "state": "preparing",
+    "target_digest": "7ce796701099dbb53a455d1375b6efbf5a95c7365434568b380757d13ff1769f"
+  },
+  "target_id": "proposition"
+}

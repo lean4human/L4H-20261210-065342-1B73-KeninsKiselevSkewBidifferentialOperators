@@ -24,6 +24,30 @@
           "value": "双微分算子表示用普通偏导数给出这些单项式公式在多项式对上的作用。"
         }
       },
+      "review": {
+        "boundary_cases": "Both coordinate falling products are zero when the combined first-coordinate exponent is smaller than r. The matching law then forces zero by cancellation in the polynomial domain.",
+        "correspondence": {
+          "conclusion": "The target is the positive operator-existence proposition with universal skew-symmetry and the universal denominator-cleared monomial law in each case.",
+          "correspondence": "Lean lists the finite terms, uses ordinary partial derivatives, and realizes the first coordinate by Fin index zero. Field subtraction and both finite product ranges reproduce the coefficients and signs.",
+          "definitions": "Notation 1 supplies the ground fields, monomials and ordinary partials. The manuscript realizes the operator by a finite sum of products of iterated partials with polynomial coefficients.",
+          "hypotheses": "The three cases use respectively each positive dimension at r=1, dimension two at r=2, and dimension two at each r at least three. The operator is fixed within each field, dimension and exponent case.",
+          "reviewer": "site-review-z-4NLTXOyOK-jjpghwnrOD3c-cRWYzYz3cmWhN0Qx6k",
+          "scope": "The formula is interpreted uniformly on all monomial pairs. The degree restriction in Theorem 16 describes the contextual determinant theorem. The higher-pure-power determinant factorization is a separate question.",
+          "source_statement": "Open Problem 3 on printed and PDF page 31 asks whether the skew-symmetric operators in Eqs. (56), (57), and (59) can be written as differential operators acting on the two polynomial or monomial inputs p and q."
+        },
+        "dependencies": "The Lean text imports Mathlib complex scalars and multivariate polynomial Euler identity infrastructure. The expression uses ordinary derived polynomial operators, finite sums and products, with no TrureTuring solution dependency.",
+        "domains": "The frozen target is a conjunction over ℝ and ℂ. Monomial exponents are natural multi-indices and inputs to the skew law are all multivariate polynomials over the respective field.",
+        "evidence": {
+          "audit_sha256": "0d49740e7909b95d5c9ff82cbe1f37669ae6712c87cb4a6e1b82aa753f3bff5a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "77e8be450f5d06b48f708cb7c28fe928b2c3de162ed113f27fec15a8cd03ceb2"
+        },
+        "nonvacuity": "The dimensions and degrees quantified by all three branches have admissible parameter choices. The monomial pair one and the replaced pure power has nonzero coefficient in both fields.",
+        "preparer": "site-publication-9ad06f3025e6a5866aacdda4ec07f8fd650cab31",
+        "reviewer": "site-review-z-4NLTXOyOK-jjpghwnrOD3c-cRWYzYz3cmWhN0Qx6k",
+        "source_sha256": "3b44695f9f07646e4e8bafd5eb065bb620d272abc9e39613bf72643ea16ca890",
+        "target_digest": "7ce796701099dbb53a455d1375b6efbf5a95c7365434568b380757d13ff1769f"
+      },
       "source": {
         "authors": [
           "Markuss G. Ķēniņš",
@@ -35,7 +59,7 @@
         "revision": "9ad06f3025e6a5866aacdda4ec07f8fd650cab31",
         "sha256": "3b44695f9f07646e4e8bafd5eb065bb620d272abc9e39613bf72643ea16ca890"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7ce796701099dbb53a455d1375b6efbf5a95c7365434568b380757d13ff1769f"
     }
   }
