@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero tuple represents the constant monomial one. Every map with finite coordinate domain is finitely supported.",
+      "clause": "fields-and-inputs",
+      "conclusion": "Each field receives its own operator existence statement with the same dimension and exponent conditions.",
+      "definitions": "The source uses natural exponent tuples and ordinary coordinate monomials. Lean represents a tuple by a finitely supported map on Fin d.",
+      "dependencies": "MvPolynomial, Fin and the two Mathlib field instances supply the ring, index set and scalars.",
+      "hypotheses": "The polynomial ring is over the selected field, with d independent coordinates. A monomial input has coefficient one.",
+      "nonvacuity": "The pair one and the first coordinate is defined in every positive dimension and produces coefficient minus one in both fields at r=1.",
+      "quantifiers": "The outer conjunction demands the three cases over each of the real and complex fields.",
+      "scope_and_credit": "Notation 1 supplies the two ground fields and exponent convention. The conjunction records the question over both.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero multi-index gives the identity derivative. The empty list gives the zero operator and remains subject to the monomial matching equation.",
+      "clause": "finite-bidifferential-operator",
+      "conclusion": "The list sum evaluates the displayed operator and produces a polynomial for every pair of polynomial inputs.",
+      "definitions": "Each term has a polynomial coefficient and one multi-index per input. Linear map powers and their product apply the ordinary iterated partials.",
+      "dependencies": "The construction uses Mathlib pderiv and its linear map, composition powers, list product and list sum.",
+      "hypotheses": "The polynomial coefficients, orders and number of terms can depend on the selected parameters and are fixed across input pairs.",
+      "nonvacuity": "A single term with coefficient one and both orders zero evaluates to ordinary multiplication. The signature therefore admits actual operators.",
+      "quantifiers": "For each selected field, dimension and degree the target allows a finite list of derivative terms of independently chosen orders.",
+      "scope_and_credit": "The paper asks for differential operators acting on p and q. The frozen manuscript specifies the ordinary finite polynomial-coefficient meaning.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On the diagonal this gives twice the value equal to zero. Over both specified fields this forces the diagonal value to vanish.",
+      "clause": "skew-symmetry",
+      "conclusion": "The equality in the first conjunct of HasOperator gives the stated skew law before the monomial tests.",
+      "definitions": "Swapping the arguments changes the sign of the polynomial value, exactly as the frozen condition B(p,q) = -B(q,p) states.",
+      "dependencies": "This conjunct uses additive inverses in the polynomial ring and the evaluation function for the chosen list.",
+      "hypotheses": "There is no degree bound or nonzero condition on the polynomial inputs to this symmetry law.",
+      "nonvacuity": "Arbitrary polynomial pairs include equal polynomials and nonmonomial inputs, so the condition extends beyond the separate monomial checks.",
+      "quantifiers": "The same existential list of terms must be skew-symmetric on every ordered pair of polynomials.",
+      "scope_and_credit": "The word skew-symmetric is in Open Problem 3. The manuscript makes its all-polynomial quantifier explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When n equals m the two products coincide. A coordinate exponent below r makes its coordinate product zero.",
+      "clause": "coefficient-and-sign",
+      "conclusion": "The first product uses the total degree of n and coordinate of m. Subtracting the exchanged product recovers the sign in all three equations.",
+      "definitions": "Range r enumerates j from zero to r minus one. The degree factors use j plus one, and the coordinate factors use j.",
+      "dependencies": "The definition uses the degree of a finitely supported exponent tuple, finite products, and field arithmetic.",
+      "hypotheses": "Degrees and coordinate exponents are cast to K before subtraction, preserving signed differences when a degree is small.",
+      "nonvacuity": "For n the zero tuple and m the first-coordinate rth power, the coefficient is the nonzero scalar (-1)^r times (r!) squared.",
+      "quantifiers": "The coefficient is evaluated for every n and m in the monomial test, with r fixed by that case.",
+      "scope_and_credit": "The products specialize to footnote 20 and Example 16. The higher-degree product transcribes the candidate displayed in Eq. (59).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If n₁+m₁<r, both coordinate falling products vanish individually. Injectivity of multiplication by the nonzero pure power then forces a zero value.",
+      "clause": "cleared-polynomial-identity",
+      "conclusion": "Where the divisor divides the product, cancellation gives the paper value C_r(n,m) times pq divided by the specified pure power.",
+      "definitions": "The product of the two monic input monomials has exponent n+m. Lean embeds the scalar C_r into the polynomial ring and multiplies by that monomial.",
+      "dependencies": "The equality uses monomial addition of exponents and the constant embedding. The interpretation uses that a polynomial ring over a field is a domain.",
+      "hypotheses": "X i stands for the first coordinate in all three cases. Multiplying by its rth power avoids using the quotient inside the polynomial ring.",
+      "nonvacuity": "For the input monomials one and x₁^r the right side is a nonzero multiple of x₁^r, so the matching equation imposes a nonzero evaluation.",
+      "quantifiers": "One list must satisfy the equality for all pairs of exponent tuples in each fixed case.",
+      "scope_and_credit": "The source displays the quotient factor and notes the vanishing convention. The frozen target expresses that same value as a polynomial identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least dimension is one. A product with n₁=m₁=0 must give the zero polynomial under the matching equation.",
+      "clause": "equation-56",
+      "conclusion": "The degree factors reduce to |n|−1 and |m|−1 and the coordinate factors to m₁ and n₁, giving Eq. (56) with its indicated sign.",
+      "definitions": "The paper coordinate x₁ is Lean coordinate zero. The natural d plus one representation includes exactly the positive dimensions.",
+      "dependencies": "Theorem 16 is context for Eq. (56), and Appendix A displays the first-order determinant expansion for d at least two. Lean states the operator property directly.",
+      "hypotheses": "Here r is one. The frozen operator task uses the order-independent displayed formula, with the degree restriction recorded for Theorem 16.",
+      "nonvacuity": "Taking the monomials one and x₁ gives coefficient minus one even in dimension one, so the condition is substantive.",
+      "quantifiers": "The first branch is universal in positive dimension. For each dimension one list must work on every pair of monomials.",
+      "scope_and_credit": "Footnote 20 credits the authors’ expression. The manuscript makes explicit that one operator represents the displayed expression across monomial degrees.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When n₁+m₁ is at most one, both coordinate factors vanish and the polynomial equality prescribes zero.",
+      "clause": "equation-57",
+      "conclusion": "The factor uses (|n|−1)(|n|−2)m₁(m₁−1) minus its exchange and a denominator x₁², exactly as Eq. (57).",
+      "definitions": "The replaced terms are one and x², with q in the first position and p in the x² position. Lean selects coordinate zero in Fin 2.",
+      "dependencies": "The numeric Wronskian orders in Example 16 and the raw outputs in Appendix D supply source context. The second conjunct calls the common operator predicate.",
+      "hypotheses": "Example 16 fixes the two coordinates and the replaced square. The target represents its displayed factor for all monomial degrees.",
+      "nonvacuity": "The monomials one and x₁² give coefficient four, illustrating a required nonzero output for this fixed case.",
+      "quantifiers": "At d=2 and r=2, the second conjunct requires a single list uniformly for every bivariate monomial pair.",
+      "scope_and_credit": "Equation (58a) gives the authors’ signed Wronskian representation: the determinant is minus the Eq. (57) value in their argument order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least higher degree is three. The lower cases r=1 and r=2 are exactly the preceding two branches.",
+      "clause": "equation-59",
+      "conclusion": "The target asks for an operator reproducing the displayed expression for every bivariate monomial pair, with the subtraction order preserved.",
+      "definitions": "The displayed replacement varies among pure powers x₁^r, with the first-coordinate specialization of the printed n_i and m_i products.",
+      "dependencies": "Only the explicit Eq. (59) coefficient enters the Lean predicate. The conjectural equality with an actual determinant factor has its own source location.",
+      "hypotheses": "The paper discusses r within the order k of the replacement setup. The displayed expression depends on r, and every r at least three has an admissible k.",
+      "nonvacuity": "The case split begins at the admissible pair r=3 and k=3 and continues for every larger r, with nonzero monomial tests in each branch.",
+      "quantifiers": "The third branch quantifies over each integer r at least three. Each r admits its own list of terms in two variables.",
+      "scope_and_credit": "Example 16 supplies the conjectural factor. Open Problem 3 asks to represent that expression, and the comment to Problem 4 raises other replacement factorizations.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "77e8be450f5d06b48f708cb7c28fe928b2c3de162ed113f27fec15a8cd03ceb2",
+  "repository": "lean4human/L4H-20261210-065342-1B73-KeninsKiselevSkewBidifferentialOperators",
+  "reviewer_operation": "site-review-z-4NLTXOyOK-jjpghwnrOD3c-cRWYzYz3cmWhN0Qx6k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete Open Problem 3 paragraph on page 31 names exactly Eqs. (56), (57), and (59). The anchored rows cover all three expressions on page 30, the base fields and monomial convention from Notation 1, ordinary partials, the two distinct input quantifiers, the skew sign and the polynomial clearing of the monomial denominator. The frozen text explicitly takes the displayed coefficient over all monomial pairs. Theorem 16’s degree condition is recorded as context. Problem 2 and the determinant factorization questions near Problem 4 have separate coordinates and distinct conclusions.",
+  "source_digest": "3b44695f9f07646e4e8bafd5eb065bb620d272abc9e39613bf72643ea16ca890",
+  "target_id": "proposition"
+}
